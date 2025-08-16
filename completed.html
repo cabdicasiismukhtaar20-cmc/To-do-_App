@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed Tasks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Completed Tasks</h1>
+        <ul id="completedList"></ul>
+        <a href="index.html">Back to To-Do List</a>
+    </div>
+
+    <script>
+        const completedList = document.getElementById('completedList');
+        let completedTasks = JSON.parse(localStorage.getItem('completedTasks')) || [];
+
+        function renderCompleted() {
+            completedList.innerHTML = '';
+            completedTasks.forEach((task, index) => {
+                const li = document.createElement('li');
+                li.textContent = task.text;
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Delete';
+                deleteBtn.onclick = () => deleteCompletedTask(index);
+
+                li.appendChild(deleteBtn);
+                completedList.appendChild(li);
+            });
+        }
+
+        function deleteCompletedTask(index) {
+            completedTasks.splice(index, 1);
+            localStorage.setItem('completedTasks', JSON.stringify(completedTasks));
+            renderCompleted();
+        }
+
+        renderCompleted();
+    </script>
+</body>
+</html>
